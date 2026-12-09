@@ -20,7 +20,12 @@ function curve_line_parser(s : skip_b := true)
             data := data cat s[i];
         end if;
     end for;
-    Append(~curve_data, data); // Append final entry of curve_data
+    // Append final entry of curve_data, evaluating it if it is one of the first six fields
+    if skip_b and counter lt 6 then
+        Append(~curve_data, eval(data));
+    else
+        Append(~curve_data, data);
+    end if;
     return curve_data;
 end function;
 
